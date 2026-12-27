@@ -1,7 +1,7 @@
 {
  "name": "Estante",
  "short_name": "Estante",
- "description": "Meu leitor de EPUB, sem anúncios.",
+ "description": "Meu leitor de EPUB e PDF, sem anúncios.",
  "lang": "pt-BR",
  "start_url": "./",
  "scope": "./",
