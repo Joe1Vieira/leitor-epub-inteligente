@@ -1,0 +1,3 @@
+JSZip 3.10.1: licença MIT ou GPLv3 (github.com/Stuk/jszip)
+DOMPurify 3.5.0: licença Apache 2.0 ou MPL 2.0 (github.com/cure53/DOMPurify)
+Fontes Inter, Inter Tight, Libre Caslon Display, Literata e Atkinson Hyperlegible: distribuídas pelo projeto Fontsource, cada uma com a licença do seu autor (fontsource.org)
