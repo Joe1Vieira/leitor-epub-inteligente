@@ -1,0 +1,20 @@
+/* Rodar com: node --test testes/habito.test.js */
+const{test}=require('node:test'),a=require('node:assert/strict'),H=require('../habito.js');
+const T='2026-12-28',mk=(...n)=>Object.fromEntries(n.map(i=>[H.add(T,-i),{s:300,g:5}]));
+test('dia usa a data local e atravessa mês, ano e bissexto',()=>{a.equal(H.key(new Date(2026,0,1,0,0,1)),'2026-01-01');a.equal(H.key(new Date(2026,11,31,23,59)),'2026-12-31');a.equal(H.add('2026-12-31',1),'2027-01-01');a.equal(H.add('2028-02-28',1),'2028-02-29');a.equal(H.diff('2027-01-01','2026-12-31'),1)});
+test('horário de verão não pula nem repete dia',()=>{let k='2026-01-01';const s=new Set;for(let i=0;i<730;i++){s.add(k);k=H.add(k,1)}a.equal(s.size,730);a.equal(k,'2028-01-01')});
+test('2 minutos contam, 1:59 não',()=>{a.equal(H.read({[T]:{s:119}},T),false);a.equal(H.read({[T]:{s:120}},T),true)});
+test('níveis de cor',()=>{a.deepEqual([0,119,120,299,300,600,1200].map(s=>H.level({s,g:5})),[0,0,1,1,2,3,4]);a.equal(H.level(),0);a.equal(H.level({s:120,g:2}),2)});
+test('sequência simples e vazia',()=>{a.equal(H.streak({},T),0);a.equal(H.streak(mk(0,1,2),T),3)});
+test('hoje sem ler ainda não quebra',()=>a.equal(H.streak(mk(1,2,3),T),3));
+test('uma folga não quebra',()=>{a.equal(H.streak(mk(0,1,3,4),T),4);a.equal(H.streak(mk(2,3),T),2)});
+test('duas faltas seguidas quebram',()=>{a.equal(H.streak(mk(0,3,4),T),1);a.equal(H.streak(mk(3,4),T),0)});
+test('duas folgas na mesma semana quebram, com 7 dias entre elas não',()=>{a.equal(H.streak(mk(0,2,4),T),2);a.equal(H.streak(mk(0,2,3,4,5,6,7,9,10),T),9)});
+test('aviso de folga',()=>{a.equal(H.restLeft(mk(0,1,2),T),true);a.equal(H.restLeft(mk(0,2,3),T),false)});
+test('recorde nunca é menor que a atual',()=>{const D=mk(0,1,10,11,12,13);a.equal(H.best(D),4);for(let i=0;i<300;i++){const R={};for(let j=0;j<60;j++)if(Math.random()<.7)R[H.add(T,-j)]={s:300,g:5};a.ok(H.best(R)>=H.streak(R,T))}});
+test('carimbos',()=>{a.deepEqual(H.earned({},T,0),[]);a.deepEqual(H.earned({[T]:{s:130,g:5}},T,0),['comeco']);const e=H.earned({...mk(0,1,2,3,4,5,6),[H.add(T,-20)]:{s:3600,g:5,n:200,m:0}},T,5);for(const x of['comeco','palavra','tres','semana','hora','coruja','volta','fim','cinco'])a.ok(e.includes(x),x);a.ok(!e.includes('galo')&&!e.includes('mes'))});
+test('todo carimbo pode ser ganho',()=>{const D={};for(let i=0;i<40;i++)D[H.add(T,-i)]={s:3600,g:5,n:200,m:200};D[H.add(T,-60)]={s:300,g:5};a.deepEqual(H.earned(D,T,5).sort(),H.SEALS.map(s=>s[0]).sort())});
+test('juntar cópia não duplica nem aceita lixo',()=>{const m=H.merge({'2026-01-01':{s:300}},{'2026-01-01':{s:200},'2026-01-02':{s:50},__proto__x:{s:9},'2026-01-03':{s:-4}});a.deepEqual(m,{'2026-01-01':{s:300},'2026-01-02':{s:50}})});
+test('tempo que falta só com dados suficientes',()=>{a.equal(H.left({sec:599,adv:.5,pct:.5}),0);a.equal(H.left({sec:3600,adv:.5,pct:.5}),3600);a.equal(H.left(),0);a.equal(H.left({sec:3600,adv:.5,pct:1}),0)});
+test('duração',()=>{a.equal(H.dur(59),'0 min');a.equal(H.dur(3600),'1 h');a.equal(H.dur(5400),'1 h 30 min')});
+test('semana começa no domingo',()=>{a.equal(H.weekStart('2026-12-28'),'2026-12-27');a.equal(H.weekStart('2026-12-27'),'2026-12-27')});
