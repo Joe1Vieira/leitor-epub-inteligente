@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cabeceira</title>
+<meta name="claude:search" content="Estante virtual de livros em português, no estilo Skoob ou Letterboxd. A pessoa adiciona livros pelo título, marca quero ler, lendo ou lido, dá nota, anota empréstimos, guarda trechos e lê arquivos EPUB e PDF. A tela inicial é uma mesinha de cabeceira com um abajur e a pilha dos livros em leitura.">
+<meta name="description" content="Seus livros, seus empréstimos e os trechos que você marcou.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#c9dcea">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cabeceira"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/192.png"><link rel="apple-touch-icon" href="icones/180.png">
+<script>{let t;try{t=localStorage.getItem('tema')}catch{}const v=document.documentElement.dataset.theme;if(t?t==='escuro':v?v==='dark':matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.setAttribute('data-dark','')}</script>
+<link rel="stylesheet" href="leitor.css"><link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="lib">
+<section class="view" id="v-inicio">
+<div id="room"><div class="in" style="max-width:720px;margin:auto;padding:0 20px"><header class="head"><h1>Cabeceira</h1><div class="btns"><button class="round soft" id="menu" aria-label="Cópia e ajustes"><svg class="x-i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button class="round x-main" data-add aria-label="Adicionar livro"><svg class="x-i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></header></div>
+<div id="scene"><div id="pile"></div><div id="none" hidden><h2>O que você está lendo?</h2><button class="x-main" data-add="lendo">Colocar um livro</button></div>
+<button id="lamp" aria-label="Acender ou apagar o abajur"><svg viewBox="0 0 100 212"><circle class="bulb" cx="50" cy="84" r="13" fill="#fff6d6"/><path d="M47 82h6v112h-6z" fill="#c79a3c"/><path class="shade" d="M27 12h46l23 68H4z"/><path d="M70 80v26" stroke="#c79a3c" stroke-width="2"/><circle cx="70" cy="109" r="4" fill="#c79a3c"/><path d="M22 212c0-13 12-20 28-20s28 7 28 20z" fill="#c79a3c"/></svg></button></div>
+<div id="top"></div></div>
+<div class="in" id="home"></div></section>
+<section class="view" id="v-livros" hidden><div class="in"><header class="head"><h1>Livros</h1><button class="round x-main" data-add aria-label="Adicionar livro"><svg class="x-i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></header><input id="fs" class="inp" type="search" placeholder="Procurar nos meus livros" aria-label="Procurar nos meus livros"><div class="chips" id="chips"></div><div id="grid" class="grid"></div><div id="gnil"></div></div></section>
+<section class="view" id="v-emprestados" hidden><div class="in"><header class="head"><h1>Emprestados</h1><button class="x-main" id="newloan">Emprestar</button></header><div id="loans"></div></div></section>
+<section class="view" id="v-trechos" hidden><div class="in"><header class="head"><h1>Trechos</h1><button class="x-main" id="newq">Novo trecho</button></header><input id="qs" class="inp" type="search" placeholder="Procurar nos trechos" aria-label="Procurar nos trechos"><div id="quotes"></div></div></section>
+<section class="view" id="v-diario" hidden><div class="in"><header class="head"><h1>Diário</h1><div id="yr"><button id="yb" aria-label="Ano anterior"><svg class="x-i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b id="yn"></b><button id="yf" aria-label="Próximo ano"><svg class="x-i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></header><p id="sum"></p><div id="ypile"></div><div id="months"></div></div></section>
+<nav id="nav" aria-label="Partes do aplicativo"><button data-go="inicio"><svg class="x-i" viewBox="0 0 24 24"><path d="M4 18h16M6 18v3M18 18v3M6 14h10v4H6zM8 10h9v4H8z"/></svg>Início</button><button data-go="livros"><svg class="x-i" viewBox="0 0 24 24"><path d="M5 4h4v16H5zM9 7h4v13H9zM14 7.500l3.800-1 3.300 12.500-3.800 1z"/></svg>Livros</button><button data-go="emprestados"><svg class="x-i" viewBox="0 0 24 24"><path d="M4 8h13l-3.500-3.500M20 16H7l3.500 3.500"/></svg>Emprestados</button><button data-go="trechos"><svg class="x-i" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4.500L6 20z"/></svg>Trechos</button><button data-go="diario"><svg class="x-i" viewBox="0 0 24 24"><path d="M5 5.500h14V20H5zM5 10h14M9 3v4M15 3v4"/></svg>Diário</button></nav>
+</main>
+<input id="file" type="file" multiple hidden><input id="photo" type="file" accept="image/*" hidden>
+
+<section id="rd" hidden data-tone="auto" data-flow="pagina">
+<div id="bar">
+<button id="back" aria-label="Voltar para a estante"><svg class="x-i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div id="ttl"></div>
+<button id="mark" aria-label="Marcar esta página" aria-pressed="false"><svg class="x-i" viewBox="0 0 24 24"><path d="M6.5 4h11v16L12 15.5 6.5 20z"/></svg></button>
+</div>
+<div id="view" tabindex="0"><div id="txt"></div><div id="pdf" hidden></div><button id="more" class="x-main">Próximo capítulo</button></div>
+<button id="sel" class="x-main" hidden>Guardar trecho</button>
+<div id="foot">
+<div id="prog"><span id="fl"></span><input id="pos" type="range" min="0" max="1000" aria-label="Posição no livro"><span id="fr"></span></div>
+<div id="tools">
+<div id="clock" role="img" aria-label="Tempo que falta no capítulo"><svg class="x-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg><span id="time"></span></div>
+<div id="duo"><button id="toc" aria-label="Índice e marcadores"><svg class="x-i" viewBox="0 0 24 24"><path d="M5 6.5h14M5 12h14M5 17.5h8"/></svg></button><button id="find" aria-label="Buscar no livro"><svg class="x-i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg></button></div>
+<button id="qadd" aria-label="Guardar um trecho"><svg class="x-i" viewBox="0 0 24 24"><path d="M5 6h14M5 11h14M5 16h6M17 14v6M14 17h6"/></svg></button>
+<button id="sun" aria-label="Trocar a cor da página"><svg class="x-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/></svg></button>
+<button id="cfg" aria-label="Letra e página"><svg class="x-i" viewBox="0 0 24 24"><path d="M3.5 7.5V5h11v2.500M9 5v14M7 19h4M13.500 12.500V11h7.500v1.500M17.250 11v8M15.800 19h3"/></svg></button>
+</div></div>
+</section>
+
+<dialog id="dToc"><div class="x-hd"><h2>Neste livro</h2><button data-close>Fechar</button></div><div class="x-seg" id="tabs"><button data-t="toc" aria-pressed="true">Índice</button><button data-t="marks" aria-pressed="false">Marcadores</button></div><div class="x-ls" id="ls"></div></dialog>
+<dialog id="dFind"><div class="x-hd"><h2>Buscar no livro</h2><button data-close>Fechar</button></div><form id="qf"><input id="q" type="search" placeholder="Palavra ou frase" aria-label="Palavra ou frase" enterkeyhint="search"></form><p id="qn" role="status"></p><div class="x-ls" id="qr"></div></dialog>
+<dialog id="dCfg"><div class="x-hd"><h2 id="cfgt">Letra e página</h2><button data-close>Fechar</button></div>
+<span class="x-lb x-pf">Zoom <span id="zn"></span></span><input id="zoom" class="x-pf" type="range" min="100" max="400" aria-label="Zoom da página"><div id="szr" class="x-ep"><span aria-hidden="true">A</span><input id="size" type="range" min="14" max="34" aria-label="Tamanho da letra"><span aria-hidden="true">A</span></div>
+<span class="x-lb x-ep">Letra</span><div class="x-seg x-aa x-ep" data-k="font"><button data-v="literata" style="font-family:Literata,serif">Literata</button><button data-v="inter" style="font-family:Inter,sans-serif">Inter</button><button data-v="atkinson" style="font-family:'Atkinson Hyperlegible',sans-serif">Atkinson</button><button data-v="sistema" style="font-family:system-ui,sans-serif">Do celular</button></div>
+<span class="x-lb">Cor da página</span><div class="x-seg x-sw" data-k="tone"><button data-v="auto" style="--s:linear-gradient(90deg,#f3f0ee 50%,#1b181c 0)">Auto</button><button data-v="claro" style="--s:#f3f0ee">Claro</button><button data-v="sepia" style="--s:#f1e2c6">Sépia</button><button data-v="escuro" style="--s:#1b181c">Escuro</button><button data-v="preto" style="--s:#000">Preto</button></div>
+<span class="x-lb x-ep">Espaço entre linhas</span><div class="x-seg x-ep" data-k="lh"><button data-v="1.35">Curto</button><button data-v="1.6">Médio</button><button data-v="1.9">Largo</button></div>
+<span class="x-lb x-ep">Alinhamento</span><div class="x-seg x-ep" data-k="align"><button data-v="left">À esquerda</button><button data-v="justify">Justificado</button></div>
+<span class="x-lb">Como avançar</span><div class="x-seg" data-k="flow"><button data-v="pagina">Virar página</button><button data-v="rolar">Rolar</button></div></dialog>
+
+<dialog id="dAdd" class="full"><div class="x-hd"><h2>Adicionar livro</h2><button data-close>Fechar</button></div>
+<form id="af"><input id="aq" class="inp" type="search" placeholder="Título, autor ou ISBN" aria-label="Título, autor ou ISBN" enterkeyhint="search" autocomplete="off"></form>
+<span class="fl">Entra como</span><div class="x-seg" id="ast"></div>
+<p id="an" role="status" class="dim" style="margin:16px 0 4px"></p><div id="ar"></div>
+<div class="btns" style="margin-top:20px"><button class="soft" id="ahand">Digitar à mão</button><button class="soft" id="afile">Trazer EPUB ou PDF</button></div></dialog>
+<dialog id="dBook" class="full"><div class="x-hd"><button id="bedit" style="margin:0 0 0 -16px;opacity:1">Editar</button><button data-close>Fechar</button></div><div id="bk"></div></dialog>
+<dialog id="dSmall"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="lib/jszip.min.js"></script><script src="lib/purify.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
